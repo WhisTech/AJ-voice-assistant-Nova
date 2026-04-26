@@ -1,0 +1,64 @@
+✅ Free Stack for Your Jarvis (No Money Needed)
+🧠 1. Brain (AI logic)
+
+Use:
+
+Basic rules (your current code) → FREE
+Upgrade later:
+Rasa (open-source AI chatbot)
+Local AI (Llama via Ollama)
+
+👉 These are fully free and can run offline
+
+🎤 2. Voice Input (Speech → Text)
+
+Use:
+
+SpeechRecognition (FREE)
+VOSK (offline, better)
+
+👉 These libraries convert voice into text and are open-source
+
+🔊 3. Voice Output (Text → Speech)
+
+Use:
+
+pyttsx3 → BEST (offline + free)
+gTTS → free (needs internet)
+
+👉 pyttsx3 works without internet, good for Jarvis
+
+⚙️ 4. Automation (Control PC)
+
+Use built-in Python:
+
+os
+subprocess
+webbrowser
+
+👉 100% free (no installation needed)
+
+💾 5. Memory (Store Data)
+
+Use:
+
+JSON file (simplest)
+SQLite (built-in database)
+
+👉 No Firebase needed → fully offline
+
+🖥️ 6. UI (Optional)
+
+Use:
+
+CLI (terminal) → FREE
+Or Kivy (free app UI)
+
+👉 Kivy is open-source and cross-platform
+
+🧩 Final Free Tech Stack (Best Combo)
+Python
+SpeechRecognition / VOSK (voice input)
+pyttsx3 (voice output)
+Basic Python logic (AI brain)
+SQLite / JSON (memory)

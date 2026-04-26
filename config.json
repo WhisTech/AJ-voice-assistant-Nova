@@ -1,0 +1,18 @@
+{
+  "model_path": "model",
+  "mic_index": 20,
+  "silence_timeout": 10,
+  "wake_words": [
+    "nova",
+    "hey nova",
+    "hello nova"
+  ],
+  "voice_rate": 160,
+  "user_name": null,
+  "app_paths": {
+    "notepad": "notepad.exe",
+    "calculator": "calc.exe",
+    "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "file_explorer": "explorer.exe"
+  }
+}
