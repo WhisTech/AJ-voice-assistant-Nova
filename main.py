@@ -1,6 +1,7 @@
 import sys
 import time
 import os
+import re
 import threading
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -106,13 +107,8 @@ class Nova:
         text = text.lower().strip()
         
         for wake in wake_words:
-            if wake in text:
-                return True
-        
-        words = text.split()
-        for wake_word in wake_words:
-            wake_parts = wake_word.split()
-            if all(part in words for part in wake_parts):
+            pattern = r'\b' + re.escape(wake) + r'\b'
+            if re.search(pattern, text):
                 return True
         
         return False
@@ -225,13 +221,12 @@ class Nova:
         last_speech_time = time.time()
         silence_timeout = self.config.get('silence_timeout', 10)
         
-print(">>> ABOUT TO CALL start_stream()")
         self.voice_input.start_stream()
-        print(">>> start_stream() RETURNED")
         print("\nListening... (Ctrl+C to stop)")
         print("Barge-in: ENABLED - interrupt me anytime!\n")
         
-        while self.is_running:
+        try:
+            while self.is_running:
                 if not self.voice_input.is_listening:
                     print("[Error] Audio stream not running, attempting restart...")
                     try:

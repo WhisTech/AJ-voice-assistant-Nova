@@ -57,7 +57,6 @@ class VoiceInput:
             print(f"[Audio] Status: {status}")
         
         audio_bytes = bytes(indata)
-        print(f"[Callback] Got {len(audio_bytes)} bytes, frames={frames}")
         
         if self.device_actual_sr != 16000 and HAS_LIBrosa:
             audio = np.frombuffer(audio_bytes, dtype=np.int16).astype(np.float32) / 32768.0
@@ -111,14 +110,11 @@ class VoiceInput:
         return json.loads(partial).get("partial", "").strip()
     
     def start_stream(self, blocksize=None):
-        print("[VoiceInput] start_stream() CALLED")
         device_info = sd.query_devices(self.device_id)
         self.device_actual_sr = int(device_info.get('default_samplerate', 16000))
         
         if blocksize is None:
             blocksize = int(self.device_actual_sr * FRAME_DURATION_MS / 1000)
-        
-        print(f"[VoiceInput] Starting stream: device={self.device_id}, sr={self.device_actual_sr}, blocksize={blocksize}")
         
         self.stream = sd.RawInputStream(
             samplerate=self.device_actual_sr,
@@ -128,7 +124,6 @@ class VoiceInput:
             device=self.device_id,
             callback=self._callback
         )
-        print("[VoiceInput] About to call stream.start()...")
         self.stream.start()
         self.is_listening = True
         print(f"[VoiceInput] Streaming started at {self.device_actual_sr}Hz")
